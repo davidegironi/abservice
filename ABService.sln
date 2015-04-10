@@ -1,6 +1,8 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 2012
+# Visual Studio 2013
+VisualStudioVersion = 12.0.31101.0
+MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABServiceTestSer", "ABServiceTestSer\ABServiceTestSer.csproj", "{938822A3-AE11-4A9D-B041-06333491F401}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABService", "ABService\ABService.csproj", "{AD2B350A-29F7-4969-B8D6-FD031FB24F82}"
