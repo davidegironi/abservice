@@ -24,6 +24,7 @@ namespace AB.ServiceTest.Service.Test
 
         public void Do()
         {
+            Console.WriteLine("sec");
             if (nextOccurrence < DateTime.Now || nextOccurrence == null)
             {
                 CrontabSchedule c = CrontabSchedule.Parse(ConfigurationManager.AppSettings["CronTab"]);

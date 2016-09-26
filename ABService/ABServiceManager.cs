@@ -39,17 +39,17 @@ namespace AB.Service
             get { return _serviceEnabled; }
             set { _serviceEnabled = value; }
         }
-        
+
         /// <summary>
         /// Initialize the Service Manager
         /// </summary>
-        /// <param name="minuteLaunchInterval"></param>
+        /// <param name="secondsLaunchInterval"></param>
         /// <param name="action"></param>
-        public ABServiceManager(int minuteLaunchInterval, Action action)
+        public ABServiceManager(int secondsLaunchInterval, Action action)
         {
             _action = action;
 
-            _timerService.Interval = 1000 * 60 * minuteLaunchInterval; //interval minute
+            _timerService.Interval = 1000 * secondsLaunchInterval; //interval in seconds
             _timerService.Enabled = true;
             _timerService.Elapsed += new ElapsedEventHandler(ServiceFunc);
 
@@ -98,7 +98,7 @@ namespace AB.Service
         {
             bool ret = true;
 
-            switch(status)
+            switch (status)
             {
                 case ServiceStatus.Start:
                     if (_currentServiceStatus == ServiceStatus.Stop)
