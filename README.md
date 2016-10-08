@@ -1,7 +1,7 @@
 About
 ===
 
-**ABSerice** is a *.NET Windows Service* helper, it will simplify the process of creating services on .NET.
+**ABService** is a *.NET Windows Service* helper, it will simplify the process of creating services on .NET.
 
 ## Download
 
@@ -19,4 +19,4 @@ If you want to contribute, or you found a bug, please send an e-mail to the soft
 
 Copyright (c) Davide Gironi, 2015
 
-ABSerice is an open source software licensed under the [GPLv3 license](http://opensource.org/licenses/GPL-3.0)
+ABService is an open source software licensed under the [GPLv3 license](http://opensource.org/licenses/GPL-3.0)
