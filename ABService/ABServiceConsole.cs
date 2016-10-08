@@ -44,7 +44,7 @@ namespace AB.Service
                             catch { }
                             break;
                         case "--uninstall":
-                            //aute-remove servide
+                            //aute-remove service
                             serviceBase.ServiceManager.ServiceEnabled = false;
                             try
                             {
@@ -54,13 +54,14 @@ namespace AB.Service
                             break;
                         case "--run":
                             //run this service in console mode
-                            
+
                             //start service
                             serviceBase.RunStart();
 
                             Console.WriteLine("Press CTRL+C to Stop Service Console Mode.");
                             bool stoprunning = false;
-                            Console.CancelKeyPress += delegate(object sender, ConsoleCancelEventArgs e) {
+                            Console.CancelKeyPress += delegate (object sender, ConsoleCancelEventArgs e)
+                            {
                                 e.Cancel = true;
                                 stoprunning = true;
                                 Console.WriteLine("Stopping Service Console Mode...");

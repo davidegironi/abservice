@@ -1,10 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using NCrontab;
+using System;
 using System.Configuration;
 using System.IO;
-using System.Linq;
-using System.Text;
-using NCrontab;
 
 namespace AB.ServiceTest.Service.Test
 {

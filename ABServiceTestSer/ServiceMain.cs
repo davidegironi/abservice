@@ -1,13 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Diagnostics;
-using System.Linq;
-using System.ServiceProcess;
-using System.Text;
-
-namespace AB.ServiceTest.Service.Test
+﻿namespace AB.ServiceTest.Service.Test
 {
     public partial class ServiceMain : AB.Service.ABServiceBase
     {
@@ -15,7 +6,7 @@ namespace AB.ServiceTest.Service.Test
         {
             ServiceWorker serviceWorker = new ServiceWorker();
             ServiceManager = new AB.Service.ABServiceManager(60, () => serviceWorker.Do());
-            
+
             InitializeComponent();
         }
     }

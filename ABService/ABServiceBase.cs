@@ -29,7 +29,7 @@ namespace AB.Service
         {
             OnStart(null);
         }
-        
+
         /// <summary>
         /// call the ServiceBase OnStop method
         /// </summary>

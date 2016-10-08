@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.ServiceProcess;
-using System.Text;
+﻿using System.ServiceProcess;
 
 namespace AB.ServiceTest.Service.Test
 {
@@ -17,9 +13,9 @@ namespace AB.ServiceTest.Service.Test
                 AB.Service.ABServiceConsole.ConsoleApp(args, System.Reflection.Assembly.GetExecutingAssembly().Location, new ServiceMain());
 
             ServiceBase[] ServicesToRun;
-            ServicesToRun = new ServiceBase[] 
-            { 
-                new ServiceMain() 
+            ServicesToRun = new ServiceBase[]
+            {
+                new ServiceMain()
             };
             ServiceBase.Run(ServicesToRun);
         }

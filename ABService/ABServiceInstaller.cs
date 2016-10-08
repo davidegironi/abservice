@@ -26,7 +26,7 @@ namespace AB.Service
             installer.Account = ServiceAccount.LocalService;
             installer.Password = null;
             installer.Username = null;
-            base.Installers.Add(installer); 
+            base.Installers.Add(installer);
 
             ServiceInstaller serviceInstaller = new ServiceInstaller();
             serviceInstaller.StartType = serviceStartMode;
