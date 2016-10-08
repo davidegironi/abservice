@@ -5,7 +5,7 @@ About
 
 ## Download
 
-**[Latest Release](./downloads?tab=downloads)**
+**[Latest Release](https://bitbucket.org/aviobrain/abservice/downloads?tab=downloads)**
 
 ## Requirements
 
