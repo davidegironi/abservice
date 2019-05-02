@@ -90,5 +90,22 @@ namespace AB.Service
         {
             _serviceManager.SetServiceStatus(ABServiceManager.ServiceStatus.Stop);
         }
+
+        /// <summary>
+        /// implements OnCustomCommand ServiceBase
+        /// </summary>
+        /// <param name="command"></param>
+        protected override void OnCustomCommand(int command)
+        {
+            base.OnCustomCommand(command);
+
+            if (command == ABServiceManager.SoftStop)
+            {
+                OnStop();
+
+                while (_serviceManager.GetActionStatus() == ABServiceManager.ActionStatus.Running) { };
+                this.Stop();
+            }
+        }
     }
 }

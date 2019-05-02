@@ -30,6 +30,9 @@ namespace AB.Service
         //current Action status
         private ActionStatus _currentActionStatus = ActionStatus.NotRunning;
 
+        //soft stop the serice command
+        public const int SoftStop = 130;
+
         private bool _serviceEnabled = true; //private reference to the Service enabled
         /// <summary>
         /// get or set the Service enabled status

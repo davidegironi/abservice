@@ -1,7 +1,10 @@
-﻿using NCrontab;
+﻿using AB.Service;
+using NCrontab;
 using System;
 using System.Configuration;
 using System.IO;
+using System.ServiceProcess;
+using System.Threading;
 
 namespace AB.ServiceTest.Service.Test
 {
@@ -25,11 +28,18 @@ namespace AB.ServiceTest.Service.Test
             if (nextOccurrence < DateTime.Now || nextOccurrence == null)
             {
                 CrontabSchedule c = CrontabSchedule.Parse(ConfigurationManager.AppSettings["CronTab"]);
-                nextOccurrence = c.GetNextOccurrence(DateTime.Now, DateTime.Now.AddYears(1));
+                nextOccurrence = c.GetNextOccurrence(DateTime.Now, DateTime.Now.AddMinutes(1));
 
                 log.Info("starting...");
-                log.Info("  doing nothing and stopping");
+                log.Info("  doing nothing for 60 seconds");
+                Thread.Sleep(60000);
+                log.Info("stopping...");
             }
+        }
+
+        private void StopServiceSampleCommand()
+        {
+            new ServiceController(System.Reflection.Assembly.GetExecutingAssembly().GetName().Name).ExecuteCommand(ABServiceManager.SoftStop);
         }
 
     }

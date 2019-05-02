@@ -5,7 +5,7 @@
         public ServiceMain()
         {
             ServiceWorker serviceWorker = new ServiceWorker();
-            ServiceManager = new AB.Service.ABServiceManager(60, () => serviceWorker.Do());
+            ServiceManager = new AB.Service.ABServiceManager(1, () => serviceWorker.Do());
 
             InitializeComponent();
         }
