@@ -5,7 +5,8 @@ About
 
 ## Download
 
-**[Releases](https://bitbucket.org/aviobrain/abservice/downloads?tab=downloads)**
++ **[NuGet](https://www.nuget.org/packages/AB.Service)**
++ **[Releases](https://bitbucket.org/aviobrain/abservice/downloads?tab=downloads)**
 
 ## Requirements
 
