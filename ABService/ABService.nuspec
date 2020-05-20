@@ -6,15 +6,16 @@
     <title>Windows Service Helper</title>
     <authors>$author$</authors>
     <owners>$author$</owners>
-    <licenseUrl>https://opensource.org/licenses/MS-PL</licenseUrl>
+    <license type="file">LICENSE</license>
     <projectUrl>https://bitbucket.org/aviobrain/abservice</projectUrl>
-    <iconUrl>https://bitbucket.org/aviobrain/abservice/raw/master/ABService/Resources/Images/ABService_logo.png</iconUrl>
+    <icon>logo.png</icon>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <description>$description$</description>
     <copyright>$copyright$</copyright>
-    <tags>WinForm, UI Helper, Framework</tags>
+    <tags>Windows Service, Helper, Service</tags>
   </metadata>
   <files>
-    <file src="..\License\LICENSE" target="LICENSE" /> 
+    <file src="..\License\LICENSE" target="LICENSE" />
+    <file src="..\ABService\Resources\Images\ABService_logo.png" target="logo.png" />
   </files>
 </package>
