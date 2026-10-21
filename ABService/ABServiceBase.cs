@@ -5,14 +5,25 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+#if NETFRAMEWORK
 using System.ServiceProcess;
+#else
+using Microsoft.Extensions.Hosting;
+using System;
+using System.Threading;
+using System.Threading.Tasks;
+#endif
 
 namespace AB.Service
 {
+#if NETFRAMEWORK
     public class ABServiceBase : ServiceBase
+#else
+    public class ABServiceBase : BackgroundService
+#endif
     {
+        private ABServiceManager _serviceManager = null;
 
-        private ABServiceManager _serviceManager = null; //private reference to the Service Manager
         /// <summary>
         /// get or set the Service Manager
         /// </summary>
@@ -27,7 +38,11 @@ namespace AB.Service
         /// </summary>
         public void RunStart()
         {
+#if NETFRAMEWORK
             OnStart(null);
+#else
+            StartAsync(CancellationToken.None).Wait();
+#endif
         }
 
         /// <summary>
@@ -35,7 +50,11 @@ namespace AB.Service
         /// </summary>
         public void RunStop()
         {
-            OnStop();
+#if NETFRAMEWORK
+            OnStart(null);
+#else
+            StopAsync(CancellationToken.None).Wait();
+#endif
         }
 
         /// <summary>
@@ -74,6 +93,7 @@ namespace AB.Service
             return _serviceManager.GetActionStatus();
         }
 
+#if NETFRAMEWORK
         /// <summary>
         /// implements OnStart ServiceBase
         /// </summary>
@@ -103,9 +123,56 @@ namespace AB.Service
             {
                 OnStop();
 
-                while (_serviceManager.GetActionStatus() == ABServiceManager.ActionStatus.Running) { };
+                while (_serviceManager.GetActionStatus() == ABServiceManager.ActionStatus.Running) { }
+                ;
                 this.Stop();
             }
         }
+#else
+        /// <summary>
+        /// implements StartAsync BackgroundService
+        /// </summary>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        public override Task StartAsync(CancellationToken cancellationToken)
+        {
+            _serviceManager.SetServiceStatus(ABServiceManager.ServiceStatus.Start);
+            return base.StartAsync(cancellationToken);
+        }
+
+        /// <summary>
+        /// implements StopAsync BackgroundService
+        /// </summary>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        public override Task StopAsync(CancellationToken cancellationToken)
+        {
+            _serviceManager.SetServiceStatus(ABServiceManager.ServiceStatus.Stop);
+            return base.StopAsync(cancellationToken);
+        }
+
+        /// <summary>
+        /// implements ExecuteAsync BackgroundService
+        /// </summary>
+        /// <param name="stoppingToken"></param>
+        /// <returns></returns>
+        protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+        {
+            _serviceManager.SetServiceStatus(ABServiceManager.ServiceStatus.Start);
+
+            // keep the service running until cancellation is requested
+            try
+            {
+                await Task.Delay(Timeout.Infinite, stoppingToken);
+            }
+            catch (OperationCanceledException)
+            { }
+            finally
+            {
+                _serviceManager.SetServiceStatus(ABServiceManager.ServiceStatus.Stop);
+            }
+        }
+#endif
+
     }
 }

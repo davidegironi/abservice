@@ -3,15 +3,6 @@ About
 
 **ABService** is a *.NET Windows Service Application* helper, it will simplify the process of creating services on .NET.
 
-## Download
-
-+ **[NuGet](https://www.nuget.org/packages/AB.Service)**
-+ **[Releases](https://bitbucket.org/aviobrain/abservice/downloads?tab=downloads)**
-
-## Requirements
-
-* Microsoft Windows with .NET framework 4.5 or later
-
 ## Development
 
 If you want to contribute, or you found a bug, please send an e-mail to the software author.

@@ -37,20 +37,28 @@ namespace AB.Service
                         case "--install":
                             //auto-install service
                             serviceBase.ServiceManager.ServiceEnabled = false;
+#if NETFRAMEWORK
                             try
                             {
                                 System.Configuration.Install.ManagedInstallerClass.InstallHelper(new string[] { serviceLocation });
                             }
                             catch { }
+#else
+                            RunScCommand($"create \"{serviceBase.ServiceName}\" binPath= \"{serviceLocation}\" start= auto");
+#endif
                             break;
                         case "--uninstall":
                             //aute-remove service
                             serviceBase.ServiceManager.ServiceEnabled = false;
+#if NETFRAMEWORK
                             try
                             {
                                 System.Configuration.Install.ManagedInstallerClass.InstallHelper(new string[] { "/u", serviceLocation });
                             }
                             catch { }
+#else
+                            RunScCommand($"delete \"{serviceBase.ServiceName}\"");
+#endif
                             break;
                         case "--run":
                             //run this service in console mode
@@ -80,6 +88,23 @@ namespace AB.Service
                 }
 
                 Environment.Exit(0);
+            }
+        }
+
+        private static void RunScCommand(string arguments)
+        {
+            var psi = new System.Diagnostics.ProcessStartInfo("sc", arguments)
+            {
+                UseShellExecute = false,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                CreateNoWindow = true
+            };
+            using (var proc = System.Diagnostics.Process.Start(psi))
+            {
+                proc.WaitForExit();
+                Console.WriteLine(proc.StandardOutput.ReadToEnd());
+                Console.WriteLine(proc.StandardError.ReadToEnd());
             }
         }
     }

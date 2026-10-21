@@ -1,9 +1,7 @@
-﻿using AB.Service;
-using NCrontab;
+﻿using NCrontab;
 using System;
 using System.Configuration;
 using System.IO;
-using System.ServiceProcess;
 using System.Threading;
 
 namespace AB.ServiceTest.Service.Test
@@ -25,7 +23,7 @@ namespace AB.ServiceTest.Service.Test
         public void Do()
         {
             Console.WriteLine("sec");
-            if (nextOccurrence < DateTime.Now || nextOccurrence == null)
+            if (nextOccurrence < DateTime.Now)
             {
                 CrontabSchedule c = CrontabSchedule.Parse(ConfigurationManager.AppSettings["CronTab"]);
                 nextOccurrence = c.GetNextOccurrence(DateTime.Now, DateTime.Now.AddMinutes(1));
@@ -37,10 +35,12 @@ namespace AB.ServiceTest.Service.Test
             }
         }
 
+#if OS_WINDOWS
         private void StopServiceSampleCommand()
         {
             new ServiceController(System.Reflection.Assembly.GetExecutingAssembly().GetName().Name).ExecuteCommand(ABServiceManager.SoftStop);
         }
+#endif
 
     }
 }
