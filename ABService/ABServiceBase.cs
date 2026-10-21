@@ -66,6 +66,18 @@ namespace AB.Service
             return _serviceManager.RunNow();
         }
 
+#if !NETFRAMEWORK
+        public ABServiceBase()
+        {
+            ServiceName = GetType().Assembly.GetName().Name;
+        }
+
+        /// <summary>
+        /// gets or sets the service name used when installing the service.
+        /// </summary>
+        public string ServiceName { get; set; }
+#endif
+
         /// <summary>
         /// wrapper for ServiceManager GetServiceStatus
         /// </summary>

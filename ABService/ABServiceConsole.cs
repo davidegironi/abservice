@@ -6,8 +6,10 @@
 #endregion
 
 using System;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace AB.Service
 {
@@ -30,7 +32,9 @@ namespace AB.Service
                 if (args.Length > 0)
                 {
                     //run this service in console mode
-                    AllocConsole(); //allocate a console
+                    AllocConsole();
+                    Console.SetOut(new StreamWriter(Console.OpenStandardOutput()) { AutoFlush = true });
+                    Console.SetError(new StreamWriter(Console.OpenStandardError()) { AutoFlush = true });
 
                     switch (args[0])
                     {
@@ -44,7 +48,7 @@ namespace AB.Service
                             }
                             catch { }
 #else
-                            RunScCommand($"create \"{serviceBase.ServiceName}\" binPath= \"{serviceLocation}\" start= auto");
+                            RunScCommand($"create \"{serviceBase.ServiceName}\" binPath= \"{serviceLocation}\" start= auto", serviceLocation);
 #endif
                             break;
                         case "--uninstall":
@@ -57,7 +61,7 @@ namespace AB.Service
                             }
                             catch { }
 #else
-                            RunScCommand($"delete \"{serviceBase.ServiceName}\"");
+                            RunScCommand($"delete \"{serviceBase.ServiceName}\"", serviceLocation);
 #endif
                             break;
                         case "--run":
@@ -67,18 +71,27 @@ namespace AB.Service
                             serviceBase.RunStart();
 
                             Console.WriteLine("Press CTRL+C to Stop Service Console Mode.");
-                            bool stoprunning = false;
-                            Console.CancelKeyPress += delegate (object sender, ConsoleCancelEventArgs e)
+                            using (var stopEvent = new ManualResetEventSlim(false))
                             {
-                                e.Cancel = true;
-                                stoprunning = true;
-                                Console.WriteLine("Stopping Service Console Mode...");
-                            };
-                            //print this message while running
-                            while (!stoprunning)
-                            {
-                                Console.WriteLine("Service Status: " + serviceBase.GetServiceStatusToString());
-                                Thread.Sleep(1000 * 10);
+                                ConsoleCancelEventHandler cancelHandler = (sender, e) =>
+                                {
+                                    e.Cancel = true;
+                                    stopEvent.Set();
+                                    Console.WriteLine("Stopping Service Console Mode...");
+                                };
+                                Console.CancelKeyPress += cancelHandler;
+                                try
+                                {
+                                    while (!stopEvent.IsSet)
+                                    {
+                                        Console.WriteLine("Service Status: " + serviceBase.GetServiceStatusToString());
+                                        stopEvent.Wait(TimeSpan.FromSeconds(10));
+                                    }
+                                }
+                                finally
+                                {
+                                    Console.CancelKeyPress -= cancelHandler;
+                                }
                             }
 
                             //stop service
@@ -91,21 +104,62 @@ namespace AB.Service
             }
         }
 
-        private static void RunScCommand(string arguments)
+#if NETFRAMEWORK
+#else
+        /// <summary>
+        /// Run the SC command to manage Windows services
+        /// </summary>
+        /// <param name="arguments"></param>
+        /// <param name="serviceLocation"></param>
+        private static void RunScCommand(string arguments, string serviceLocation)
         {
-            var psi = new System.Diagnostics.ProcessStartInfo("sc", arguments)
+            string logPath = Path.ChangeExtension(serviceLocation, ".InstallLog");
+            string log = DateTime.Now.ToString("O") + " sc.exe " + arguments + Environment.NewLine;
+
+            try
             {
-                UseShellExecute = false,
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-                CreateNoWindow = true
-            };
-            using (var proc = System.Diagnostics.Process.Start(psi))
+                System.Diagnostics.ProcessStartInfo processStartInfo = new System.Diagnostics.ProcessStartInfo("sc.exe", arguments)
+                {
+                    UseShellExecute = false,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    CreateNoWindow = true
+                };
+                //run the sc.exe command and capture output and error
+                using (System.Diagnostics.Process process = System.Diagnostics.Process.Start(processStartInfo))
+                {
+                    if (process == null)
+                        throw new InvalidOperationException("Could not start sc.exe.");
+
+                    Task<string> standardOutput = process.StandardOutput.ReadToEndAsync();
+                    Task<string> standardError = process.StandardError.ReadToEndAsync();
+                    process.WaitForExit();
+
+                    string output = standardOutput.GetAwaiter().GetResult();
+                    string error = standardError.GetAwaiter().GetResult();
+                    Console.WriteLine(output);
+                    Console.WriteLine(error);
+                    Console.WriteLine("sc.exe exit code: " + process.ExitCode);
+                    log += output + error + "sc.exe exit code: " + process.ExitCode + Environment.NewLine;
+                }
+            }
+            catch (Exception ex)
             {
-                proc.WaitForExit();
-                Console.WriteLine(proc.StandardOutput.ReadToEnd());
-                Console.WriteLine(proc.StandardError.ReadToEnd());
+                log += ex + Environment.NewLine;
+                Console.Error.WriteLine(ex);
+            }
+
+            try
+            {
+                File.AppendAllText(logPath, log + Environment.NewLine);
+                Console.WriteLine("Install log: " + logPath);
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine("Could not write install log to " + logPath + ": " + ex.Message);
             }
         }
+#endif
+
     }
 }

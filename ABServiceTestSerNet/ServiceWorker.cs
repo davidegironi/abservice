@@ -1,26 +1,40 @@
-using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
+using log4net;
+using log4net.Config;
+using NCrontab;
 using System;
+using System.Configuration;
+using System.IO;
 using System.Threading;
-using System.Threading.Tasks;
 
 namespace ABServiceTestSerNet
 {
-    public class ServiceWorker : BackgroundService
+    public class ServiceWorker : AB.Service.ABServiceBase
     {
-        private readonly ILogger<ServiceWorker> _logger;
+        private log4net.ILog log = null;
 
-        public ServiceWorker(ILogger<ServiceWorker> logger)
+        private DateTime nextOccurrence = DateTime.Now;
+
+        public ServiceWorker()
         {
-            _logger = logger;
+            //set current working directory and load logger files
+            Directory.SetCurrentDirectory(System.AppContext.BaseDirectory);
+            XmlConfigurator.Configure(new FileInfo(Path.Combine(System.AppContext.BaseDirectory, "Config.log4net")));
+            log = LogManager.GetLogger("MainLogger");
+
+            ServiceManager = new AB.Service.ABServiceManager(1, Do);
         }
 
-        protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+        public void Do()
         {
-            while (!stoppingToken.IsCancellationRequested)
+            if (nextOccurrence < DateTime.Now)
             {
-                _logger.LogInformation("Worker running at: {time}", DateTimeOffset.Now);
-                await Task.Delay(1000, stoppingToken);
+                CrontabSchedule c = CrontabSchedule.Parse(ConfigurationManager.AppSettings["CronTab"]);
+                nextOccurrence = c.GetNextOccurrence(DateTime.Now, DateTime.Now.AddMinutes(1));
+
+                log.Info("starting...");
+                log.Info("  doing nothing for 60 seconds");
+                Thread.Sleep(60000);
+                log.Info("stopping...");
             }
         }
     }

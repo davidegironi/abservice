@@ -1,11 +1,12 @@
-﻿{
+{
   "profiles": {
     "ABServiceTestSerNet": {
       "commandName": "Project",
-      "dotnetRunMessages": "true",
+      "commandLineArgs": "--run",
       "environmentVariables": {
         "DOTNET_ENVIRONMENT": "Development"
-      }
+      },
+      "dotnetRunMessages": "true"
     }
   }
 }

@@ -1,5 +1,8 @@
+using AB.Service;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using System;
+using System.Diagnostics;
 
 namespace ABServiceTestSerNet
 {
@@ -7,21 +10,24 @@ namespace ABServiceTestSerNet
     {
         public static void Main(string[] args)
         {
-            //BackgroundService[] ServicesToRun;
-            //ServicesToRun = new BackgroundService[]
-            //{
-            //    new BackgroundService()
-            //};
-            //BackgroundService.Run(ServicesToRun);
-
-            CreateHostBuilder(args).Build().Run();
-        }
-
-        public static IHostBuilder CreateHostBuilder(string[] args) =>
-            Host.CreateDefaultBuilder(args)
+            //build the host
+            using var host = Host.CreateDefaultBuilder(args)
+                .UseWindowsService()
                 .ConfigureServices((hostContext, services) =>
                 {
-                    services.AddHostedService<ServiceWorker>();
-                });
+                    services.AddSingleton<ServiceWorker>();
+                    services.AddHostedService(provider => provider.GetRequiredService<ServiceWorker>());
+                })
+                .Build();
+            // run the service
+            if (Environment.UserInteractive)
+            {
+                using var process = Process.GetCurrentProcess();
+                var serviceLocation = process.MainModule.FileName;
+                ABServiceConsole.ConsoleApp(args, serviceLocation, host.Services.GetRequiredService<ServiceWorker>());
+                return;
+            }
+            host.Run();
+        }
     }
 }
