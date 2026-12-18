@@ -1,7 +1,7 @@
 About
 ===
 
-**ABService** is a *.NET Windows Service Application* helper, it will simplify the process of creating services on .NET.
+**ABService** is a .NET framework for building and managing Windows services.
 
 ## Development
 
