@@ -9,7 +9,7 @@ Projects scanned: 3. Package/version entries: 83.
 
 | Package | Version | Dependency type | Target framework(s) | Project(s) | NuGet license metadata | Review status |
 | --- | --- | --- | --- | --- | --- | --- |
-| log4net | 3.5.0 | Direct | net472, net8.0, netcoreapp3.1 | ABServiceTestSerNet.csproj, ABServiceTestSerNetFramework.csproj | Apache-2.0 | NuGet expression; verify package terms |
+| log4net | 3.6.0 | Direct | net472, net8.0, netcoreapp3.1 | ABServiceTestSerNet.csproj, ABServiceTestSerNetFramework.csproj | Apache-2.0 | NuGet expression; verify package terms |
 | Microsoft.Extensions.Configuration.Abstractions | 6.0.0 | Transitive | netcoreapp3.1 | ABService.csproj, ABServiceTestSerNet.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Configuration.Abstractions | 8.0.0 | Transitive | net8.0 | ABService.csproj, ABServiceTestSerNet.csproj | MIT | NuGet expression; verify package terms |
 | Microsoft.Extensions.Configuration.Binder | 6.0.0 | Transitive | netcoreapp3.1 | ABService.csproj, ABServiceTestSerNet.csproj | MIT | NuGet expression; verify package terms |
@@ -71,12 +71,12 @@ Projects scanned: 3. Package/version entries: 83.
 | Microsoft.Win32.SystemEvents | 6.0.0 | Transitive | netcoreapp3.1 | ABService.csproj, ABServiceTestSerNet.csproj | MIT | NuGet expression; verify package terms |
 | NCrontab | 3.4.0 | Direct | net472, net8.0, netcoreapp3.1 | ABServiceTestSerNet.csproj, ABServiceTestSerNetFramework.csproj | Package license file: COPYING.txt | License file found in NuGet cache; not copied |
 | System.Buffers | 4.5.1 | Transitive | netcoreapp3.1 | ABService.csproj, ABServiceTestSerNet.csproj | https://github.com/dotnet/corefx/blob/master/LICENSE.TXT | URL only; manual review required |
-| System.Configuration.ConfigurationManager | 6.0.0 | Direct | netcoreapp3.1 | ABService.csproj, ABServiceTestSerNet.csproj | MIT | NuGet expression; verify package terms |
-| System.Configuration.ConfigurationManager | 8.0.0 | Direct | net8.0 | ABService.csproj, ABServiceTestSerNet.csproj | MIT | NuGet expression; verify package terms |
+| System.Configuration.ConfigurationManager | 6.0.1 | Direct | netcoreapp3.1 | ABService.csproj, ABServiceTestSerNet.csproj | MIT | NuGet expression; verify package terms |
+| System.Configuration.ConfigurationManager | 8.0.1 | Direct | net8.0 | ABService.csproj, ABServiceTestSerNet.csproj | MIT | NuGet expression; verify package terms |
 | System.Diagnostics.DiagnosticSource | 6.0.0 | Transitive | netcoreapp3.1 | ABService.csproj, ABServiceTestSerNet.csproj | MIT | NuGet expression; verify package terms |
 | System.Diagnostics.DiagnosticSource | 8.0.0 | Transitive | net8.0 | ABService.csproj, ABServiceTestSerNet.csproj | MIT | NuGet expression; verify package terms |
 | System.Diagnostics.EventLog | 6.0.0 | Transitive | netcoreapp3.1 | ABService.csproj, ABServiceTestSerNet.csproj | MIT | NuGet expression; verify package terms |
-| System.Diagnostics.EventLog | 8.0.0 | Transitive | net8.0 | ABService.csproj, ABServiceTestSerNet.csproj | MIT | NuGet expression; verify package terms |
+| System.Diagnostics.EventLog | 8.0.1 | Transitive | net8.0 | ABService.csproj, ABServiceTestSerNet.csproj | MIT | NuGet expression; verify package terms |
 | System.Drawing.Common | 6.0.0 | Transitive | netcoreapp3.1 | ABService.csproj, ABServiceTestSerNet.csproj | MIT | NuGet expression; verify package terms |
 | System.Memory | 4.5.4 | Transitive | netcoreapp3.1 | ABService.csproj, ABServiceTestSerNet.csproj | https://github.com/dotnet/corefx/blob/master/LICENSE.TXT | URL only; manual review required |
 | System.Runtime.CompilerServices.Unsafe | 6.0.0 | Transitive | netcoreapp3.1 | ABService.csproj, ABServiceTestSerNet.csproj | MIT | NuGet expression; verify package terms |
