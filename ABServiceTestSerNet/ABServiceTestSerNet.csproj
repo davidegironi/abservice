@@ -5,9 +5,9 @@
     <RootNamespace>AB.ServiceTest.Service.Test</RootNamespace>
     <OutputType>WinExe</OutputType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.32418.1</Version>
-    <AssemblyVersion>1.2.32418.1</AssemblyVersion>
-    <FileVersion>1.2.32418.1</FileVersion>
+    <Version>1.2.32420.1</Version>
+    <AssemblyVersion>1.2.32420.1</AssemblyVersion>
+    <FileVersion>1.2.32420.1</FileVersion>
   </PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp3.1'">
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="6.0.0" />
